@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spy-spread-sentinel"
+version = "0.1.0"
+description = "Autonomous options paper-trading agent for Alpaca"
+requires-python = ">=3.11"
+dependencies = [
+  "alpaca-py>=0.42",
+  "pydantic-settings>=2.6",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
